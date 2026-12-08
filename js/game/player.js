@@ -1,0 +1,113 @@
+import GameObject from "../engine/gameobject.js"
+import Renderer from "../engine/renderer.js"
+import Input from "../engine/input.js"
+import Physics from "../engine/physics.js"
+import ParticleSystem from "../engine/particleSystem.js"
+import Projectile from "./projectile.js"
+import {Images} from "../engine/resources.js"
+
+class Player extends GameObject{
+    constructor(x,y, img=null){
+        super(x,y);
+        this.addComponent(new Renderer('blue', 35, 50,img));
+        this.addComponent(new Input());
+        this.addComponent(new Physics({x:0, y:0},{x:0, y:0}));
+        this.direction=-1;
+        this.isOnPlatform=false;
+        this.jumpforce=300;
+        this.isJumping=false;
+        this.jumpTime=1;
+        this.jumpTimer=0;
+        this.score=0;
+        this.lives=3;
+        this.tag="player";
+        this.LastStart={x:x,y:y};
+        this.fireCooldown=0.5;
+        this.fireCount=0;
+    }
+    update(deltaTime){
+        this.fireCount-=deltaTime;
+        let input = this.getComponent(Input);
+        let physics = this.getComponent(Physics);
+        let renderer = this.getComponent(Renderer);
+        if(input.isKeyDown("ArrowLeft")){
+            physics.velocity.x=-100;
+            this.direction=1;
+        }
+        else if(input.isKeyDown("ArrowRight")){
+            physics.velocity.x=100;
+            this.direction=-1;
+        }
+        else{
+            physics.velocity.x=0;
+        }
+        if(input.isKeyDown("Enter")){
+            this.fire();
+        }
+        if(input.isKeyDown("Space")&& this.isOnPlatform){
+            this.startJump();
+        }
+        if(this.isJumping){
+            this.updateJump(deltaTime);
+        }
+        let platforms = this.game.gameObjects.filter((obj)=>obj.tag==="platform");
+        for(const p of platforms){
+            if(physics.isColliding(p.getComponent(Physics))){
+                if(!this.isJumping){
+                    physics.velocity.y=0;
+                    physics.acceleration.y=0;
+                    this.y=p.y-renderer.height;
+                    this.isOnPlatform = true;
+                }
+            }
+        }
+        this.checkCollectables();
+        super.update(deltaTime);
+    }
+    fire(){
+        if (this.fireCount<=0){
+            let rend = this.getComponent(Renderer);
+            let x = this.x + rend.width/2;
+            let y = this.y+rend.height/2;
+            let p = new Projectile(x,y,this.direction,25,10,Images.collectible);
+            this.game.addGameObject(p);
+            this.fireCount=this.fireCooldown;
+        }
+    }
+    startJump(){
+        if(this.isOnPlatform){
+            this.isJumping=true;
+            this.jumpTimer=this.jumpTime;
+            this.getComponent(Physics).velocity.y=-this.jumpforce;
+            this.isOnPlatform=false;
+        }
+    }
+    updateJump(deltaTime){
+        this.jumpTimer-=deltaTime;
+        if(this.jumpTimer<=0||this.getComponent(Physics).velocity.y>0){
+            this.isJumping=false;
+        }
+    }
+    checkCollectables(){
+        const physics = this.getComponent(Physics);
+        let collectables = this.game.gameObjects.filter(obj=>obj.tag==="collectable");
+        for(const c of collectables){
+            if(physics.isColliding(c.getComponent(Physics))){
+                let ps=new ParticleSystem(c.x,c.y,"yellow",20.1,0,5);
+                this.score+=10;
+                console.log(this.score);
+                this.game.addGameObject(ps);
+                this.game.removeGameObject(c);
+            }
+        }
+    }
+    collideWithEnemy(){
+        this.lives--;
+        this.x=this.LastStart.x;
+        this.y=this.LastStart.y;
+    }
+    setCheckpoint(lastPoint){
+        this.LastStart=lastPoint;
+    }
+}
+export default Player;
