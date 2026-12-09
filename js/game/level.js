@@ -19,7 +19,7 @@ class Level extends Game
     constructor(canvasName){
         super(canvasName);
         let bottom = this.canvas.height;
-        this.player = new Player(0,bottom-200,Images.player,bottom);
+        this.player = new Player(20,bottom-200,Images.player,bottom);
         this.audioManager = new AudioManager(0,0);
         this.audioManager.PlaySound("bgm");
         this.camera.target=this.player;
@@ -46,6 +46,7 @@ class Level extends Game
             new Platform(650, bottom-280, 50, 20, 'brown', Images.tile),
             new Platform(800, bottom-480, 100, 20, 'brown', Images.tile),
             new Platform(850, bottom-460, 20, 460, 'brown', Images.tile),
+            new Platform(0, bottom-480, 20, 460, 'brown', Images.tile),
             new Platform(0, bottom-1500, 2000, 620, 'brown', Images.tile),
             new Platform(0, bottom-1000, 100, 520, 'brown', Images.tile),
             new Platform(0, bottom-640, 450, 20, 'brown', Images.tile),
