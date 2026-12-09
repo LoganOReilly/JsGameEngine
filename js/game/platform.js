@@ -6,6 +6,7 @@ import HorizontalTileRenderer from "../engine/horizontalTileRenderer.js"
 class Platform extends GameObject{
     constructor(x,y,w,h,colour,img){
         super(x,y);
+        this.h=h;
         this.addComponent(new HorizontalTileRenderer(colour,w,h,img));
         this.addComponent(new Physics({x:0,y:0},{x:0,y:0},{x:0,y:0}));
         this.tag="platform";

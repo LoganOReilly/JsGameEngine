@@ -13,8 +13,8 @@ class Level extends Game
 {
     constructor(canvasName){
         super(canvasName);
-        this.player = new Player(0,0,Images.player);
         let bottom = this.canvas.height;
+        this.player = new Player(0,bottom-200,Images.player,bottom);
         this.camera.target=this.player;
         this.camera.confiner = new Confiner(0, this.canvas.height, 3000, this.canvas.height);
         let pauseButton = new Button(this.canvas.height-120,10,100,20,'purple',"Pause");
@@ -30,6 +30,7 @@ class Level extends Game
             new Platform(400, bottom-420, 200, 20, 'brown', Images.tile),
             new Platform(650, bottom-280, 50, 20, 'brown', Images.tile),
             new Platform(800, bottom-480, 100, 20, 'brown', Images.tile),
+            new Platform(850, bottom-420, 20, 420, 'brown', Images.tile),
         ];
         for (const p of platforms){
             this.addGameObject(p);
@@ -44,8 +45,8 @@ class Level extends Game
             this.addGameObject(c);
         }
         let enemies = [
-            new Enemy(260,bottom-80, 35, 50, Images.enemy, 50),
-            new Enemy(600,bottom-240, 35, 50, Images.enemy, 100)
+            new Enemy(260,bottom-80, 18, 50, Images.enemy, 50),
+            new Enemy(600,bottom-240, 18, 50, Images.enemy, 100)
         ];
         for (const e of enemies){
             this.addGameObject(e);

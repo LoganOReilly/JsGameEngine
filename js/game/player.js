@@ -7,9 +7,10 @@ import Projectile from "./projectile.js"
 import {Images} from "../engine/resources.js"
 
 class Player extends GameObject{
-    constructor(x,y, img=null){
+    constructor(x,y, img=null,bottom){
         super(x,y);
-        this.addComponent(new Renderer('blue', 35, 50,img));
+        this.bottom=bottom;
+        this.addComponent(new Renderer('blue', 18, 50,img));
         this.addComponent(new Input());
         this.addComponent(new Physics({x:0, y:0},{x:0, y:0}));
         this.direction=-1;
@@ -26,6 +27,11 @@ class Player extends GameObject{
         this.fireCount=0;
     }
     update(deltaTime){
+        if(this.y>this.bottom){
+            this.lives--;
+            this.x=this.LastStart.x;
+            this.y=this.LastStart.y;
+        }
         this.fireCount-=deltaTime;
         let input = this.getComponent(Input);
         let physics = this.getComponent(Physics);
@@ -54,10 +60,43 @@ class Player extends GameObject{
         for(const p of platforms){
             if(physics.isColliding(p.getComponent(Physics))){
                 if(!this.isJumping){
-                    physics.velocity.y=0;
-                    physics.acceleration.y=0;
-                    this.y=p.y-renderer.height;
-                    this.isOnPlatform = true;
+                    if (p.y-renderer.height>this.y-10){
+                        this.y=p.y-renderer.height;
+                        physics.velocity.y=0;
+                        physics.acceleration.y=0;
+                        this.isOnPlatform = true;
+                    }
+                    else{
+                        physics.velocity.x=0;
+                        if(this.x < p.x)
+                        {
+                            this.x = p.x - renderer.width;
+                        }
+                        else
+                        {
+                            this.x = p.x + p.getComponent(Renderer).width+1;
+                        }
+                    }
+                }
+                else{
+                    if ((!(p.y-renderer.height>this.y-3))&&!(p.y+p.h<this.y+renderer.height)){
+                        if(this.x < p.x)
+                        {
+                            this.x = p.x - renderer.width;
+                        }
+                        else
+                        {
+                            this.x = p.x + p.getComponent(Renderer).width+1;
+                        }
+                    }
+                    if(p.y+p.h<this.y+renderer.height-10){
+                        if(physics.velocity.y<0)
+                        physics.velocity.y=0;
+                        physics.acceleration.y=0;
+                        this.y+=3;
+                        console.log("bottom hit");
+                    }
+                    console.log(p.y+p.h,this.y+renderer.height,physics.velocity.y);
                 }
             }
         }
