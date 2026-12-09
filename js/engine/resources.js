@@ -9,17 +9,18 @@ const Images = {
 
 // Create an AudioFiles object to hold the file paths of the audio resources.
 const AudioFiles = {
-  jump: './resources/audio/jump.mp3', // The file path of the jump sound.
-  collect: './resources/audio/collect.mp3', // The file path of the collect sound.
+  jump: new Audio('./resources/audio/jump.mp3'), // The file path of the jump sound.
+  collect: new Audio('./resources/audio/collect.mp3'), // The file path of the collect sound.
+  bgm: new Audio('./resources/audio/joyful-jingle.mp3'), // The file path of the collect sound.
   // Add more audio file paths as needed
 };
 
 // Set the source of the player image.
-Images.player.src = './resources/images/player/papyrusside.png'; // Update the image path
+Images.player.src = './resources/images/player/OC.png'; // Update the image path
 Images.tile.src = './resources/images/GrassMid.png';
 
 // Set the source of the enemy image.
-Images.enemy.src = './resources/images/enemy/evilpapyrusside.png'; // Update the image path
+Images.enemy.src = './resources/images/enemy/EvilOC.png'; // Update the image path
 Images.collectible.src = "./resources/images/collectible/FloweryCoin.png";
 Images.checkpoint.src = "./resources/images/collectible/star.png";
 //Images.projectile.src = "./resources/images/collectible/star.png";

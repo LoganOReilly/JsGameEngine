@@ -19,7 +19,8 @@ class Button extends GameObject{
         ctx.textAlign = "center";
         ctx.font = "20px serif";
         ctx.fillStyle="white";
-        ctx.fillText(this.text, this.game.camera.x+this.x+this.width/2, this.game.camera.y+this.y+15);
+        ctx.textBaseline = "top";
+        ctx.fillText(this.text, this.game.camera.x+this.x+this.width/2, this.game.camera.y+this.y+((this.height-18)/2));
     }
     click(event)
   {
@@ -37,10 +38,10 @@ class Button extends GameObject{
         }
         if(this.text === "Pause"){
             this.game.pauseGame();
-//            if(this.game.pause)
-//               this.game.audioManager.PauseSound("bgm");
-//           else
-//               this.game.audioManager.PlaySound("bgm");
+            if(this.game.pause)
+               this.game.audioManager.PauseSound("bgm");
+           else
+               this.game.audioManager.PlaySound("bgm");
         }
       }
   }

@@ -10,7 +10,7 @@ class Player extends GameObject{
     constructor(x,y, img=null,bottom){
         super(x,y);
         this.bottom=bottom;
-        this.addComponent(new Renderer('blue', 18, 50,img));
+        this.addComponent(new Renderer('blue', 28, 52,img));
         this.addComponent(new Input());
         this.addComponent(new Physics({x:0, y:0},{x:0, y:0}));
         this.direction=-1;
@@ -27,11 +27,6 @@ class Player extends GameObject{
         this.fireCount=0;
     }
     update(deltaTime){
-        if(this.y>this.bottom){
-            this.lives--;
-            this.x=this.LastStart.x;
-            this.y=this.LastStart.y;
-        }
         this.fireCount-=deltaTime;
         let input = this.getComponent(Input);
         let physics = this.getComponent(Physics);
@@ -99,6 +94,17 @@ class Player extends GameObject{
                     console.log(p.y+p.h,this.y+renderer.height,physics.velocity.y);
                 }
             }
+                if(this.y>this.bottom&&physics.isColliding(p.getComponent(Physics))){
+                    this.y=p.y-renderer.height;
+                        physics.velocity.y=0;
+                        physics.acceleration.y=0;
+                        this.isOnPlatform = true;
+                }
+                else if (this.y>this.bottom){
+                    this.lives--;
+                    this.x=this.LastStart.x;
+                    this.y=this.LastStart.y;
+                }
         }
         this.checkCollectables();
         super.update(deltaTime);
