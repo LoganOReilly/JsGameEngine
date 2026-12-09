@@ -3,7 +3,7 @@ import Renderer from "../engine/renderer.js"
 import Physics from "../engine/physics.js"
 import HorizontalTileRenderer from "../engine/horizontalTileRenderer.js"
 
-class Platform extends GameObject{
+class LockDoor extends GameObject{
     constructor(x,y,w,h,colour,img){
         super(x,y);
         this.h=h;
@@ -14,4 +14,4 @@ class Platform extends GameObject{
 }
 
 
-export default Platform;
+export default LockDoor;

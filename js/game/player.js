@@ -89,9 +89,7 @@ class Player extends GameObject{
                         physics.velocity.y=0;
                         physics.acceleration.y=0;
                         this.y+=3;
-                        console.log("bottom hit");
                     }
-                    console.log(p.y+p.h,this.y+renderer.height,physics.velocity.y);
                 }
             }
                 if(this.y>this.bottom&&physics.isColliding(p.getComponent(Physics))){
@@ -114,7 +112,7 @@ class Player extends GameObject{
             let rend = this.getComponent(Renderer);
             let x = this.x + rend.width/2;
             let y = this.y+rend.height/2;
-            let p = new Projectile(x,y,this.direction,25,10,Images.collectible);
+            let p = new Projectile(x,y,this.direction,25,10,Images.bullet);
             this.game.addGameObject(p);
             this.fireCount=this.fireCooldown;
         }
