@@ -2,6 +2,18 @@
 <project-private xmlns="http://www.netbeans.org/ns/project-private/1">
     <editor-bookmarks xmlns="http://www.netbeans.org/ns/editor-bookmarks/2" lastBookmarkId="0"/>
     <open-files xmlns="http://www.netbeans.org/ns/projectui-open-files/2">
-        <group/>
+        <group>
+            <file>file:/C:/xampp/htdocs/jsGameEngine/JsGameEngine/js/engine/Animation.js</file>
+            <file>file:/C:/xampp/htdocs/jsGameEngine/JsGameEngine/js/game/audioManager.js</file>
+            <file>file:/C:/xampp/htdocs/jsGameEngine/JsGameEngine/js/game/level.js</file>
+            <file>file:/C:/xampp/htdocs/jsGameEngine/JsGameEngine/js/engine/resources.js</file>
+            <file>file:/C:/xampp/htdocs/jsGameEngine/JsGameEngine/js/game/platform.js</file>
+            <file>file:/C:/xampp/htdocs/jsGameEngine/JsGameEngine/js/game/player.js</file>
+            <file>file:/C:/xampp/htdocs/jsGameEngine/JsGameEngine/js/game/lockDoor.js</file>
+            <file>file:/C:/xampp/htdocs/jsGameEngine/JsGameEngine/js/game/enemy.js</file>
+            <file>file:/C:/xampp/htdocs/jsGameEngine/JsGameEngine/js/game/playerUI.js</file>
+            <file>file:/C:/xampp/htdocs/jsGameEngine/JsGameEngine/js/game/enemyFly.js</file>
+            <file>file:/C:/xampp/htdocs/jsGameEngine/JsGameEngine/js/game/paralax.js</file>
+        </group>
     </open-files>
 </project-private>
