@@ -5,6 +5,7 @@ import Physics from "../engine/physics.js"
 import ParticleSystem from "../engine/particleSystem.js"
 import Projectile from "./projectile.js"
 import {Images} from "../engine/resources.js"
+import Menu from "./menu.js"
 
 class Player extends GameObject{
     constructor(x,y, img=null,bottom){
@@ -143,11 +144,21 @@ class Player extends GameObject{
                 this.game.removeGameObject(c);
             }
         }
+        let collectableEnd = this.game.gameObjects.filter(obj=>obj.tag==="collectableEnd");
+        for(const c of collectableEnd){
+            if(physics.isColliding(c.getComponent(Physics))){
+				Menu.start();
+            }
+        }
     }
     collideWithEnemy(){
         this.lives--;
         this.x=this.LastStart.x;
         this.y=this.LastStart.y;
+		if (this.lives<0){
+			Menu.start();
+			this.lives=3;
+		}
     }
     setCheckpoint(lastPoint){
         this.LastStart=lastPoint;

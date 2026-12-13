@@ -3,6 +3,7 @@ import Confiner from "../engine/confiner.js"
 import Player from "./player.js"
 import Platform from "./platform.js"
 import Collectable from "./collectable.js"
+import CollectableEnd from "./collectableEnd.js"
 import {Images} from "../engine/resources.js"
 import {AudioFiles} from "../engine/resources.js"
 import Enemy from "./enemy.js"
@@ -40,7 +41,7 @@ class Level extends Game
             new Platform(0, bottom-120, 200, 20, 'brown', Images.tile),
             new Platform(300, bottom-150, 100, 20, 'brown', Images.tile),
             new Platform(500, bottom-180, 250, 20, 'brown', Images.tile),
-            new Platform(900, bottom-20, 700, 20, 'brown', Images.tile),
+            new Platform(900, bottom-20, 1000, 20, 'brown', Images.tile),
             new Platform(600, bottom-540, 100, 20, 'brown', Images.tile),
             new Platform(400, bottom-420, 200, 20, 'brown', Images.tile),
             new Platform(650, bottom-280, 50, 20, 'brown', Images.tile),
@@ -50,6 +51,13 @@ class Level extends Game
             new Platform(0, bottom-1500, 2000, 620, 'brown', Images.tile),
             new Platform(0, bottom-1000, 100, 520, 'brown', Images.tile),
             new Platform(0, bottom-640, 450, 20, 'brown', Images.tile),
+            new Platform(1850, bottom-660, 20, 460, 'brown', Images.tile),
+            new Platform(850, bottom-460, 120, 20, 'brown', Images.tile),
+            new Platform(1050, bottom-260, 420, 20, 'brown', Images.tile),
+            new Platform(1000, bottom-360, 40, 20, 'brown', Images.tile),
+            new Platform(1300, bottom-360, 140, 20, 'brown', Images.tile),
+            new Platform(950, bottom-160, 220, 20, 'brown', Images.tile),
+            new Platform(1550, bottom-500, 120, 20, 'brown', Images.tile),
         ];
         for (const p of platforms){
             this.addGameObject(p);
@@ -58,7 +66,12 @@ class Level extends Game
             new Collectable(150, bottom-50,30,30,"yellow",Images.collectible),
             new Collectable(635, bottom-580,30,30,"yellow",Images.collectible),
             new Collectable(635, bottom-680,30,30,"yellow",Images.collectible),
-            new Collectable(450, bottom-850,30,30,"yellow",Images.collectible)
+            new Collectable(450, bottom-850,30,30,"yellow",Images.collectible),
+            new Collectable(1450, bottom-50,30,30,"yellow",Images.collectible),
+            new Collectable(1350, bottom-500,30,30,"yellow",Images.collectible),
+            new Collectable(1650, bottom-350,30,30,"yellow",Images.collectible),
+            new Collectable(1050, bottom-250,30,30,"yellow",Images.collectible),
+            new CollectableEnd(1950, bottom-150,60,60,"yellow",Images.collectible),
         ];
         for (const c of collectables){
             this.addGameObject(c);
@@ -67,6 +80,9 @@ class Level extends Game
             new Enemy(260,bottom-80, 32, 40, Images.enemy, 50),
             new Enemy(600,bottom-240, 32, 40, Images.enemy, 100),
             new EnemyFly(600,bottom-240, 42, 60, Images.enemyFly, [100,200]),
+            new Enemy(1260,bottom-80, 32, 40, Images.enemy, 100),
+            new Enemy(880,bottom-530, 32, 40, Images.enemy, 700),
+            new EnemyFly(900,bottom-140, 42, 60, Images.enemyFly, [1400,100]),
         ];
         for (const e of enemies){
             this.addGameObject(e);
@@ -78,7 +94,8 @@ class Level extends Game
             this.addGameObject(c);
         }
         let lockDoor = [
-            new LockDoor(855, bottom-920, 10, 460, 'brown', Images.lockDoor, 40)
+            new LockDoor(855, bottom-920, 10, 460, 'brown', Images.lockDoor, 40),
+            new LockDoor(1855, bottom-320, 10, 460, 'brown', Images.lockDoor, 80),
         ];
         for (const l of lockDoor){
             this.addGameObject(l);
